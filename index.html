@@ -1,0 +1,274 @@
+import tkinter as tk
+import random
+import math
+
+# ==================================
+#       INTERACTIVE LOVE LETTER
+# ==================================
+
+root = tk.Tk()
+root.title("Surat cinta untuk sayangku")
+root.geometry("800x700")
+root.resizable(False, False)
+root.configure(bg="#f9edf0")
+
+BG = "#f9edf0"
+PINK = "#e8a1b2"
+DARK = "#865766"
+CREAM = "#fffaf3"
+RED = "#d96c87"
+
+canvas = tk.Canvas(
+    root, width=800, height=700,
+    bg=BG, highlightthickness=0
+)
+canvas.pack(fill="both", expand=True)
+
+# Background decoration
+for i in range(70):
+    x = random.randint(0, 800)
+    y = random.randint(0, 700)
+    canvas.create_text(
+        x, y,
+        text=random.choice(["✦", "·", "♡"]),
+        fill=random.choice(["#edc4ce", "#e9b5c2", "#ffffff"]),
+        font=("Georgia", random.randint(9, 17))
+    )
+
+# Floating hearts
+hearts = []
+
+for i in range(15):
+    x = random.randint(0, 800)
+    y = random.randint(0, 700)
+    heart = canvas.create_text(
+        x, y, text="♥️",
+        fill="#e8a1b2",
+        font=("Arial", random.randint(10, 20))
+    )
+    hearts.append(heart)
+
+def animate_hearts():
+    for heart in hearts:
+        canvas.move(heart, 0, -1)
+        x, y = canvas.coords(heart)
+
+        if y < -20:
+            canvas.coords(
+                heart,
+                random.randint(0, 800), 710
+            )
+
+    root.after(40, animate_hearts)
+
+animate_hearts()
+
+# Title
+canvas.create_text(
+    400, 65,
+    text="sebuah surat kecil",
+    font=("Georgia", 32, "bold"),
+    fill=DARK
+)
+
+canvas.create_text(
+    400, 110,
+    text="sesuatu yang spesial untukmu",
+    font=("Georgia", 13, "italic"),
+    fill=PINK
+)
+
+# Envelope
+canvas.create_rectangle(
+    260, 250, 540, 445,
+    fill="#e8a1b2",
+    outline="#d68a9f",
+    width=3
+)
+
+canvas.create_polygon(
+    260, 250, 400, 355, 540, 250,
+    fill="#f6c5d1",
+    outline="#d68a9f",
+    width=3
+)
+
+canvas.create_polygon(
+    260, 445, 400, 345, 540, 445,
+    fill="#dc91a7",
+    outline="#d68a9f",
+    width=3
+)
+
+canvas.create_text(
+    400, 355,
+    text="♥️",
+    fill="#fff4f6",
+    font=("Georgia", 48)
+)
+
+# Instruction
+canvas.create_text(
+    400, 490,
+    text="A message is waiting for you...",
+    font=("Georgia", 14, "italic"),
+    fill=DARK
+)
+
+# Letter content
+message = [
+    "Dear Isnaini Laila Puspita,",
+    "",
+    "banyak hal yang aku syukuri darimu",
+    "aku benar-benar mendapatkan kebahagiaan yang abadi",
+    "aku mencintai mu sebesar bahtera",
+    "",
+    "kau bagai sinar terik yang menerangi gemuruhku",
+    "menyukai mu adalah hal yang paling mustahil ",
+    "",
+    "aku akan selalu berterimakasih kepada tuhan",
+    "karna apa yang aku miliki adalah dirimu",
+    "",
+    "With love,",
+    "Izza Af'ida Bahary"
+]
+
+# Open letter
+def open_letter():
+    canvas.delete("letter")
+    
+    canvas.create_rectangle(
+        150, 155, 650, 580,
+        fill=CREAM,
+        outline="#e4b9c5",
+        width=3,
+        tags="letter"
+    )
+
+    canvas.create_text(
+        400, 190,
+        text="A LETTER FOR YOU",
+        font=("Georgia", 21, "bold"),
+        fill=DARK,
+        tags="letter"
+    )
+
+    canvas.create_line(
+        230, 220, 570, 220,
+        fill=PINK, width=2,
+        tags="letter"
+    )
+
+    text_id = canvas.create_text(
+        400, 245,
+        text="",
+        font=("Georgia", 13),
+        fill="#75515d",
+        justify="center",
+        width=420,
+        anchor="n",
+        tags="letter"
+    )
+
+    full_text = "\n".join(message)
+    current = 0
+
+    def type_text():
+        nonlocal current
+
+        if current <= len(full_text):
+            canvas.itemconfig(
+                text_id,
+                text=full_text[:current]
+            )
+            current += 1
+            root.after(35, type_text)
+
+    type_text()
+
+    canvas.create_text(
+        400, 545,
+        text="✿  With all the love in the world  ✿",
+        font=("Georgia", 11, "italic"),
+        fill=PINK,
+        tags="letter"
+    )
+
+    canvas.create_window(
+        400, 620,
+        window=close_button,
+        tags="letter"
+    )
+
+# Close letter
+def close_letter():
+    canvas.delete("letter")
+
+    canvas.create_rectangle(
+        260, 250, 540, 445,
+        fill="#e8a1b2",
+        outline="#d68a9f",
+        width=3
+    )
+
+    canvas.create_polygon(
+        260, 250, 400, 355, 540, 250,
+        fill="#f6c5d1",
+        outline="#d68a9f",
+        width=3
+    )
+
+    canvas.create_polygon(
+        260, 445, 400, 345, 540, 445,
+        fill="#dc91a7",
+        outline="#d68a9f",
+        width=3
+    )
+
+    canvas.create_text(
+        400, 355,
+        text="♥️",
+        fill="#fff4f6",
+        font=("Georgia", 48)
+    )
+
+# Buttons
+open_button = tk.Button(
+    root,
+    text="OPEN MY LETTER",
+    font=("Georgia", 12, "bold"),
+    bg="#d987a0",
+    fg="white",
+    activebackground="#c66e89",
+    relief="flat",
+    cursor="hand2",
+    padx=25,
+    pady=12,
+    command=open_letter
+)
+
+close_button = tk.Button(
+    root,
+    text="CLOSE LETTER",
+    font=("Georgia", 10, "bold"),
+    bg="#d987a0",
+    fg="white",
+    relief="flat",
+    cursor="hand2",
+    command=close_letter
+)
+
+canvas.create_window(
+    400, 550,
+    window=open_button
+)
+
+# Footer
+canvas.create_text(
+    400, 665,
+    text="made with love",
+    font=("Georgia", 10, "italic"),
+    fill=PINK
+)
+
+root.mainloop()
